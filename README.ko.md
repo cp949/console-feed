@@ -139,14 +139,16 @@ pnpm test:react19
 
 라이브러리 패키지(`@cp949/console-feed`)만 npm에 배포됩니다. 데모 앱은 `private: true`로 설정되어 있습니다.
 
-배포 전 `packages/console-feed/CHANGELOG.md`를 갱신·커밋해야 합니다. `release-it`은 깨끗한 작업 트리를 요구합니다.
+첫 배포 전에 npm의 `@cp949/console-feed` 설정에서 GitHub Actions를 Trusted Publisher로 등록합니다. 소유자는 `cp949`, 저장소는 `console-feed`, 워크플로 파일명은 `release.yml`로 설정합니다. Environment는 비워 둡니다. [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/)
+
+배포 전 `packages/console-feed/CHANGELOG.md`를 갱신하고 커밋합니다. 작업 트리가 깨끗한 `master`에서 다음 명령을 실행합니다.
 
 ```bash
-# 저장소 최상위에서 대화형 배포 절차를 시작합니다.
-pnpm release-it
+pnpm publish:npm patch --dry-run --ci
+pnpm publish:npm
 ```
 
-이 절차는 `packages/console-feed/package.json`의 버전만 바꾸고, 패키지의 `prepublishOnly`(`build`, `test`, `test:dist`)를 실행한 뒤 npm에 배포합니다. 이어서 릴리스 커밋, `v<version>` 태그, 푸시를 각각 대화형으로 확인합니다. 프롬프트에서 버전을 선택하고 각 외부 작업을 직접 승인하세요.
+`release-it`은 패키지를 검증하고 라이브러리 버전을 올립니다. 프롬프트에서 릴리스 커밋, `v<version>` 태그, 푸시를 확인합니다. 태그가 푸시되면 [릴리스 워크플로](.github/workflows/release.yml)가 실행됩니다. 태그 커밋의 `master` 포함 여부와 패키지 버전 일치를 확인한 뒤, 패키지 검증을 통과하면 provenance를 포함해 npm에 배포합니다. 결과는 `gh run list --workflow release.yml`로 확인합니다.
 
 ## 기여
 

@@ -1,0 +1,38 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24.18'
+          cache: pnpm
+
+      - name: 태그 커밋과 패키지 버전 확인
+        shell: bash
+        run: |
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/master
+          test "$GITHUB_REF_NAME" = "v$(node -p "require('./packages/console-feed/package.json').version")"
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm --filter @cp949/console-feed verify:release
+
+      - run: npm publish --provenance --access public
+        working-directory: packages/console-feed

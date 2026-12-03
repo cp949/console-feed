@@ -139,14 +139,16 @@ Recorded smoke test result:
 
 Only the library package (`@cp949/console-feed`) is published to npm. The demo app is set to `private: true`.
 
-Before releasing, update and commit `packages/console-feed/CHANGELOG.md`; `release-it` requires a clean working tree.
+Before the first release, configure GitHub Actions as the npm Trusted Publisher for `@cp949/console-feed`. Set the owner to `cp949`, repository to `console-feed`, and workflow filename to `release.yml`. Leave the environment field empty. [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/)
+
+Update and commit `packages/console-feed/CHANGELOG.md` before releasing. Run these commands from a clean `master` checkout.
 
 ```bash
-# Starts the interactive release flow from the repository root.
-pnpm release-it
+pnpm publish:npm patch --dry-run --ci
+pnpm publish:npm
 ```
 
-The flow updates only `packages/console-feed/package.json`, runs the package `prepublishOnly` gate (`build`, `test`, `test:dist`), publishes to npm, then interactively confirms the release commit, `v<version>` tag, and push. Use the prompts to choose the version and approve each external action.
+`release-it` verifies the package, updates the library version, and prompts for the release commit, `v<version>` tag, and push. A release tag push starts [the release workflow](.github/workflows/release.yml). The workflow checks that the tagged commit is on `master` and that the tag matches the package version. It then verifies and publishes the package to npm with provenance. Track the result with `gh run list --workflow release.yml`.
 
 ## Contributing
 

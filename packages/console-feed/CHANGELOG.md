@@ -7,6 +7,18 @@
 
 ## [Unreleased]
 
+## [3.7.6] - 2026-12-04
+
+### Changed
+
+- 런타임 의존성 `dompurify`의 최소 버전을 `3.4.17`에서 `3.5.1`로 올렸다.
+- `@testing-library/jest-dom`을 `8.0.0`으로 올리고 워크스페이스의 개발 의존성을 갱신했다.
+- 릴리스 태그가 푸시되면 GitHub Actions에서 npm Trusted Publishing으로 배포한다.
+
+### Fixed
+
+- Vitest용 matcher 타입과 Node.js 타입을 등록해 테스트 파일의 TypeScript 오류 12건을 해결했다.
+
 ## [3.7.5] - 2026-11-13
 
 개발 도구 교체와 의존성 갱신. 런타임 로직 변경 없음. 공개 타입 1건과 `engines.node` 하한이 바뀌었다.

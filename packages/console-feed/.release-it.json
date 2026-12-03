@@ -1,13 +1,16 @@
 {
   "$schema": "https://unpkg.com/release-it@21/schema/release-it.json",
+  "hooks": {
+    "before:bump": "pnpm verify:release"
+  },
   "git": {
     "requireBranch": "master",
     "requireCleanWorkingDir": true,
     "commitMessage": "chore: v${version} 배포",
-    "tagName": "v${version}"
+    "tagName": "v${version}",
+    "pushArgs": ["--atomic", "--follow-tags"]
   },
   "npm": {
-    "publishPackageManager": "pnpm",
-    "publishArgs": ["--access", "public", "--no-git-checks"]
+    "publish": false
   }
 }
