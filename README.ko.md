@@ -42,7 +42,7 @@ console-feed/
 패키지 설치:
 
 ```bash
-npm install @cp949/console-feed
+npm install @cp949/console-feed dompurify@^3.5.1
 ```
 
 패키지 루트는 기존 공개 API를 그대로 제공합니다. UI 없이 쓰는 유틸리티는 별도 경로(subpath)로도 import할 수 있습니다:

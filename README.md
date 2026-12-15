@@ -42,7 +42,7 @@ console-feed/
 Install the package:
 
 ```bash
-npm install @cp949/console-feed
+npm install @cp949/console-feed dompurify@^3.5.1
 ```
 
 The package root keeps the existing public API. Non-UI utilities are also available through stable subpaths:

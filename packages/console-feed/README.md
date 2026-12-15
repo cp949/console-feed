@@ -9,7 +9,7 @@ This is a fork of [samdenty/console-feed](https://github.com/samdenty/console-fe
 ## Installation
 
 ```sh
-npm install @cp949/console-feed
+npm install @cp949/console-feed dompurify@^3.5.1
 ```
 
 Package info: https://www.npmjs.com/package/@cp949/console-feed

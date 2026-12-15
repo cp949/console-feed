@@ -7,6 +7,13 @@
 
 ## [Unreleased]
 
+## [4.0.0] - 2026-12-15
+
+### Changed
+
+- `dompurify@^3.5.1`을 필수 `peerDependencies`로 옮겼다. peer dependency를 자동 설치하지 않는 환경에서는 소비처가 `dompurify@^3.5.1`을 직접 설치해야 한다.
+- 테스트 환경의 `jsdom`을 `31.2.0`에서 `31.3.0`으로 올렸다.
+
 ## [3.7.6] - 2026-12-04
 
 ### Changed

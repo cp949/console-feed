@@ -9,7 +9,7 @@
 ## 설치
 
 ```sh
-npm install @cp949/console-feed
+npm install @cp949/console-feed dompurify@^3.5.1
 ```
 
 패키지 정보: https://www.npmjs.com/package/@cp949/console-feed
