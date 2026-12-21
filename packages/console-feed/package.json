@@ -68,13 +68,13 @@
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.12",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitest/ui": "^5.1.2",
     "eslint-plugin-es-x": "10.1.0",
     "jsdom": "31.3.0",
-    "tsdown": "^0.23.10",
-    "typescript": "7.0.2",
+    "tsdown": "^0.23.11",
+    "typescript": "7.1.2",
     "vitest": "^5.1.2"
   },
   "engines": {
