@@ -74,7 +74,7 @@ const LogsContainer = () => {
         setLogs((prevLogs) => [...prevLogs, logMessage])
       },
       true, // encode: true - 네트워크 전송을 위한 직렬화
-      100, // limit: 100 - 직렬화 깊이 제한
+      100, // limit: 100 - 배열/객체당 최대 항목 수
     )
 
     // Cleanup: 컴포넌트 언마운트 시 Unhook
@@ -96,7 +96,7 @@ const LogsContainer = () => {
 **Props:**
 
 - `logs`: 로그 메시지 배열 (`Message[]`) - **필수**
-- `variant?`: 테마 (`"dark"` | `"light"`, 기본값: `"dark"`)
+- `variant?`: 테마 (`"dark"` | `"light"`, 기본값: `"light"`)
 - `styles?`: 커스텀 스타일 객체
 - `filter?`: 메서드 필터 배열 (`Methods[]`) - 지정된 메서드만 표시
 - `searchKeywords?`: 검색 키워드 문자열 - 로그 내용에서 정규식 검색
@@ -114,7 +114,7 @@ Hook(
   console: Console,
   callback: (encoded: Message, message: Payload) => void,
   encode?: boolean,  // 기본값: true
-  limit?: number     // 기본값: 100 (직렬화 깊이 제한)
+  limit?: number     // 기본값: 100 (배열/객체당 최대 항목 수)
 ): HookedConsole
 ```
 
@@ -129,7 +129,9 @@ Hook(
 - `encode`: 로그를 직렬화할지 여부 (기본값: `true`)
   - `true`: 파싱된 메시지를 직렬화하여 네트워크 전송이나 localStorage 저장에 적합한 형태로 변환
   - `false`: 파싱된 메시지를 직렬화하지 않고 그대로 사용 (같은 메모리 공간에서 사용할 때 더 효율적)
-- `limit`: 직렬화 깊이 제한 (기본값: `100`, `encode`가 `true`일 때만 적용)
+- `limit`: 단계마다 남기는 배열 요소 또는 객체 속성의 최대 개수 (기본값: `100`, `encode`가 `true`일 때만 적용)
+  - 초과한 항목은 버립니다. `console` 인자 목록에도 적용됩니다
+  - 중첩 깊이는 제한하지 않습니다
 
 **반환값:**
 
@@ -164,7 +166,7 @@ Decode(data: any): Message
 
 - 로그 객체를 JSON으로 직렬화할 수 있는 형태로 변환합니다
 - 함수, 순환 참조, DOM 노드 등을 안전하게 변환합니다
-- `limit`: 직렬화 깊이 제한 (기본값: 100)
+- `limit`: 단계마다 남기는 배열 요소 또는 객체 속성의 최대 개수 (기본값: 제한 없음). 중첩 깊이는 제한하지 않습니다
 - **반환값**: `JSON.stringify()`로 직렬화할 수 있는 값
   - 복잡한 타입(함수, DOM 노드, `Map` 등)은 타입 마커가 붙은 객체로 바뀝니다
   - 내부 구조는 공개 규격이 아닙니다. 직접 읽지 말고 `Decode`에 전달하세요

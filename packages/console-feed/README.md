@@ -74,7 +74,7 @@ const LogsContainer = () => {
         setLogs((prevLogs) => [...prevLogs, logMessage])
       },
       true, // encode: true - serialization for network transfer
-      100, // limit: 100 - serialization depth limit
+      100, // limit: 100 - max items per array/object
     )
 
     // Cleanup: Unhook when component unmounts
@@ -96,7 +96,7 @@ A React component that displays log messages.
 **Props:**
 
 - `logs`: Array of log messages (`Message[]`) - **Required**
-- `variant?`: Theme (`"dark"` | `"light"`, default: `"dark"`)
+- `variant?`: Theme (`"dark"` | `"light"`, default: `"light"`)
 - `styles?`: Custom style object
 - `filter?`: Method filter array (`Methods[]`) - Display only specified methods
 - `searchKeywords?`: Search keyword string - Regex search in log content
@@ -114,7 +114,7 @@ Hook(
   console: Console,
   callback: (encoded: Message, message: Payload) => void,
   encode?: boolean,  // Default: true
-  limit?: number     // Default: 100 (serialization depth limit)
+  limit?: number     // Default: 100 (max items per array/object)
 ): HookedConsole
 ```
 
@@ -129,7 +129,9 @@ Hook(
 - `encode`: Whether to serialize logs (default: `true`)
   - `true`: Serialize parsed messages for network transfer or localStorage storage
   - `false`: Use parsed messages without serialization (more efficient when used in the same memory space)
-- `limit`: Serialization depth limit (default: `100`, only applies when `encode` is `true`)
+- `limit`: Maximum number of array elements or object properties kept at each level (default: `100`, only applies when `encode` is `true`)
+  - Extra items are dropped. The list of `console` arguments is limited too
+  - It does not limit nesting depth
 
 **Return Value:**
 
@@ -164,7 +166,7 @@ Decode(data: any): Message
 
 - Converts a log object into a JSON-serializable form
 - Safely converts functions, circular references, DOM nodes, etc.
-- `limit`: Serialization depth limit (default: 100)
+- `limit`: Maximum number of array elements or object properties kept at each level (default: no limit). It does not limit nesting depth
 - **Return Value**: A value that `JSON.stringify()` can serialize
   - Complex types (functions, DOM nodes, `Map`, etc.) become objects with type markers
   - Its structure is internal. Pass it to `Decode` instead of reading it directly
