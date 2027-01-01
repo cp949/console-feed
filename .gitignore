@@ -6,6 +6,7 @@ docs/superpowers/
 CLAUDE.md
 AGENTS.md
 /coverage
+packages/*/coverage
 /es
 node_modules
 /umd
